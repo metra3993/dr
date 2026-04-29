@@ -1,0 +1,23 @@
+# Пример systemd для Telegram-бота (тот же venv, что и у сайта, или отдельный с Django).
+# Скопировать в /etc/systemd/system/cafeteria-bot.service и поправить пути.
+#
+# sudo systemctl enable --now cafeteria-bot
+
+[Unit]
+Description=CafeteriaOnline Telegram bot
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/cafeteria/chatbot
+Environment=PYTHONPATH=/var/www/cafeteria/qwetest
+Environment=DJANGO_SETTINGS_MODULE=freshmarket.settings
+EnvironmentFile=/var/www/cafeteria/chatbot/.env
+ExecStart=/var/www/cafeteria/qwetest/venv/bin/python /var/www/cafeteria/chatbot/bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+﻿services:
+  - type: worker
+    name: cafeteria-bot
+    env: python
+    rootDir: .
+    plan: free
+    buildCommand: pip install -r chatbot/requirements.txt
+    startCommand: python chatbot/bot.py
+    envVars:
+      - key: PYTHONPATH
+        value: qwetest
+      - key: DJANGO_SETTINGS_MODULE
+        value: freshmarket.settings
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_USERNAME
+        sync: false
